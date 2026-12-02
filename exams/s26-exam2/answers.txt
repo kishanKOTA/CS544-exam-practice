@@ -1,0 +1,22 @@
+Version A
+
+1. D
+2. B
+3. A
+4. B
+5. A
+6. A
+7. B
+8. C
+9. heap
+10. Extract Transform Load
+11. exec
+12. 1
+13. Atomicity
+14. unbuffered
+15. miss | cache miss
+16. GIL | Global Interpreter Lock
+17.1. value buffer indexes 0,1,2 = A,B,C
+17.2. value buffer indexes 3,4,5 = D,E,F
+17.3. offset buffer starts with: 0,2,3,3 (6 is also here, but accept if they miss it)
+17.4. validity bitmap: 1111

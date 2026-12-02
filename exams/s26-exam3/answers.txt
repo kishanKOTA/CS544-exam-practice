@@ -1,0 +1,22 @@
+Version A
+
+1. D
+2. B
+3. D
+4. A
+5. C
+6. B
+7. D
+8. B
+9. resilient distributed dataset
+10. replication
+11. random
+12. transformation
+13. narrow
+14. grep
+15. unpersist
+16. stack
+17.1. B points to C and D; C points to E
+17.2. C and E are squares, D is a circle
+17.3. arrows to squares labeled "T" and arrows to circles labeled "A"
+17.4. C and E are both labeled "5"
