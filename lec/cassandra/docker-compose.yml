@@ -1,0 +1,17 @@
+name: demo
+
+services:
+    db:
+        image: cassandra-demo
+        hostname: db
+        ports:
+         - "5000-5002:5000"
+        volumes:
+            - "./nb:/nb"
+        deploy:
+            replicas: 3
+            resources:
+                limits:
+                    memory: 2.5G
+        environment:
+            - PROJECT=demo

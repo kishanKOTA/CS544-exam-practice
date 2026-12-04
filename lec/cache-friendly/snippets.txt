@@ -1,0 +1,13 @@
+# pyarrow example (mmap setup)
+import pyarrow as pa
+import pyarrow.compute as pc
+
+batch = pa.RecordBatch.from_arrays([range(1,1_000_000),
+                                    range(1,1_000_000),
+                                    range(1,1_000_000)],
+                                   names=["x", "y", "z"])
+print(batch.nbytes / 1024**2)
+
+with pa.ipc.new_file("test.arrow", schema=batch.schema) as f:
+    for i in range(50):
+        f.write_batch(batch)

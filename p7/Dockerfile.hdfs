@@ -1,0 +1,25 @@
+FROM ubuntu:26.04
+
+# Install required packages
+RUN apt-get update && apt-get install -y \
+    wget \
+    curl \
+    openjdk-17-jdk \
+    python3-pip \
+    net-tools \
+    lsof \
+    nano \
+    sudo
+
+# Download and extract Hadoop
+RUN wget https://dlcdn.apache.org/hadoop/common/hadoop-3.5.0/hadoop-3.5.0.tar.gz && \
+    tar -xf hadoop-3.5.0.tar.gz && \
+    rm hadoop-3.5.0.tar.gz
+
+# Create a symlink for java so that it is architecture agnostic
+RUN ln -s /usr/lib/jvm/java-17-openjdk-* /usr/lib/jvm/java-17-openjdk
+
+# Set environment variables
+ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk
+ENV PATH="${PATH}:/hadoop-3.5.0/bin"
+ENV HADOOP_HOME=/hadoop-3.5.0

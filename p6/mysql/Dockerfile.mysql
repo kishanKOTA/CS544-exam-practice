@@ -1,0 +1,7 @@
+FROM mysql:9.7.2-oraclelinux9
+
+# MySQL 9 clients disable local commands (like SOURCE in init.sql) by default
+RUN printf "[mysql]\ncommands=ON\n" >> /etc/my.cnf
+COPY schema.sql /schema.sql
+COPY init.sql /docker-entrypoint-initdb.d/
+CMD ["mysqld"]

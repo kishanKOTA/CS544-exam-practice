@@ -1,0 +1,30 @@
+########################################
+# Code Gen
+########################################
+
+sudo apt install python3.12-venv
+python3 -m venv venv
+source venv/bin/activate
+#pip install grpcio-tools grpcio protobuf
+pip install grpcio-tools==1.84.0 grpcio==1.84.0 protobuf==7.36.1
+python3 -m grpc_tools.protoc -I=. --python_out=. --grpc_python_out=. ????.proto
+
+
+########################################
+# Server Starter
+########################################
+import grpc
+from concurrent import futures
+
+print("start server")
+server = grpc.server(futures.ThreadPoolExecutor(max_workers=1), options=[("grpc.so_reuseport", 0)])
+# TODO: add servicer                                                                                                                                                  
+server.add_insecure_port("0.0.0.0:5440")
+server.start()
+server.wait_for_termination()
+
+########################################
+# Client Starter
+########################################
+channel = grpc.insecure_channel("localhost:????")
+stub = ????_pb2_grpc.????Stub(channel)

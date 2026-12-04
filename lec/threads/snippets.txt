@@ -1,0 +1,12 @@
+bank_accounts = {"x": 25, "y": 100, "z": 200} # in dollars
+lock = threading.Lock() # protects bank_accounts
+
+def transfer(src, dst, amount):
+    lock.acquire()
+    success = False
+    if bank_accounts[src] >= amount:
+        bank_accounts[src] -= amount
+        bank_accounts[dst] += amount
+        success = True
+    print("transferred" if success else "denied")
+    lock.release()

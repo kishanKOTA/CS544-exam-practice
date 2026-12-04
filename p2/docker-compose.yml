@@ -1,0 +1,34 @@
+name: ${PROJECT}
+
+services:
+  cache:
+    image: ${PROJECT}-cache
+    build:
+      dockerfile: Dockerfile.cache
+    deploy:
+      replicas: 3
+    ports:
+      - "5000"
+    environment:
+      - PROJECT=${PROJECT}
+      - DATASET_IMPLEMENTATION=${DATASET_IMPLEMENTATION:-JAVA}
+  java-dataset:
+    image: ${PROJECT}-java-dataset
+    build:
+      dockerfile: Dockerfile.java-dataset
+    deploy:
+      replicas: 2
+    ports:
+      - "5000"
+    environment:
+      - PROJECT=${PROJECT}
+  python-dataset:
+    image: ${PROJECT}-python-dataset
+    build:
+      dockerfile: Dockerfile.python-dataset
+    deploy:
+      replicas: 2
+    ports:
+      - "5000"
+    environment:
+      - PROJECT=${PROJECT}
